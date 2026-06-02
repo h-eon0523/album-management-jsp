@@ -1,5 +1,7 @@
 <%@ page contentType="text/html; charset=utf-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+
 <html>
 <head>
 	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
@@ -23,7 +25,14 @@
 	<div class="container">
 		<div class="row">
 			<div class="col-md-6">
-				<img src="${pageContext.request.contextPath}${album.albumImg}" style="width: 100%">
+				<c:choose>
+					<c:when test="${album.albumImg.startsWith('/img/')}">
+						<img src="${album.albumImg}" style="width: 100%">
+					</c:when>
+					<c:otherwise>
+						<img src="${pageContext.request.contextPath}${album.albumImg}" style="width: 100%">
+					</c:otherwise>
+				</c:choose>
 			</div>
 			<div class="col-md-6">
 				<h3>${album.albumName}</h3>

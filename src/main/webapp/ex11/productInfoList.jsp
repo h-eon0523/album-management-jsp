@@ -106,7 +106,14 @@
 		<div class="row" align="center">
 			<c:forEach var="album" items="${albums}">
 				<div class="col-md-4">
-					<img src="${pageContext.request.contextPath}${album.albumImg}" style="width: 100%">
+					<c:choose>
+					    <c:when test="${album.albumImg.startsWith('/img/')}">
+					        <img src="${album.albumImg}" style="width: 100%">
+					    </c:when>
+					    <c:otherwise>
+					        <img src="${pageContext.request.contextPath}${album.albumImg}" style="width: 100%">
+					    </c:otherwise>
+					</c:choose>
 					<h3>${album.albumName}</h3>
 					<p>${album.artist}</p>
 					<p><fmt:formatNumber value="${album.price}" pattern="#,###" />원</p>
